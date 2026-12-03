@@ -1,0 +1,22 @@
+services:
+  backend1:
+    build: ./backends
+    container_name: backend1
+    environment:
+      BACKEND_NAME: A
+    ports:
+      - "8001:8000"
+  backend2:
+    build: ./backends
+    container_name: backend2
+    environment:
+      BACKEND_NAME: B
+    ports:
+      - "8002:8000"
+  backend3:
+    build: ./backends
+    container_name: backend3
+    environment:
+      BACKEND_NAME: C
+    ports:
+      - "8003:8000"
