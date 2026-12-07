@@ -1,6 +1,7 @@
 import json
 import os
 import socket
+import threading
 
 import balancer
 import http_parser
@@ -50,7 +51,9 @@ def main():
     print(f"[proxy] listening on {addr[0]}:{addr[1]} ({balancer.STRATEGY})", flush=True)
     while True:
         client, _ = server.accept()
-        handle_client(client)  # phase 1: one client at a time
+        # One thread per client, so a slow client can't block the others.
+        # daemon=True: these threads don't keep the process alive on Ctrl+C.
+        threading.Thread(target=handle_client, args=(client,), daemon=True).start()
 
 
 if __name__ == "__main__":
